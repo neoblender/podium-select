@@ -1,0 +1,12 @@
+{
+  "name": "podium-select",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cadence Clinical — Podium Select: Site Miner (CT.gov + PubMed), PI Outreach CRM, Cadence e-Sign CDA, Weighted Site Feasibility Questionnaire & AI SQV Polling",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@netlify/database": "^0.2.0",
+    "@netlify/functions": "^3.0.0"
+  }
+}

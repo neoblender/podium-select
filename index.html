@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Podium Select — Site Miner™, Investigator CRM, Cadence e-Sign CDA, Weighted SFQ &amp; SQV Scheduler | Cadence Clinical</title>
+  <meta name="description" content="End-to-end clinical trial site feasibility: Site Miner (CT.gov + PubMed), HubSpot-style PI Outreach CRM, Cadence e-Sign CDA dual-execution, 1-3 Weighted Questionnaire scoring, and AI CRA Qualification Visit polling." />
+  <link rel="icon" type="image/svg+xml" href="icons/cadence-mark.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Auth / SSO / Setup Gate -->
+  <div id="authGate" class="auth-gate hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="icons/cadence-horizontal-light.svg" alt="Cadence Clinical" class="auth-logo" />
+        <span class="module-pill">🎯 Podium Select</span>
+      </div>
+      <h1 id="authTitle">Sign in to Podium Select</h1>
+      <p class="auth-sub">Site Miner™, Investigator Feasibility CRM, Cadence e-Sign CDA, Weighted Scoring &amp; AI SQV Polling.</p>
+      <div id="authError" class="auth-error hidden"></div>
+      <form id="authForm">
+        <div id="setupFields" class="hidden">
+          <div class="grid-2">
+            <label class="field"><span>First Name</span><input type="text" id="authFirstName" placeholder="David" /></label>
+            <label class="field"><span>Last Name</span><input type="text" id="authLastName" placeholder="Nader" /></label>
+          </div>
+          <label class="field"><span>Functional Title</span><input type="text" id="authTitleInput" value="VP Clinical Operations & Authorized Signatory" /></label>
+          <label class="field"><span>Organization</span><input type="text" id="authOrg" value="Cadence Clinical" /></label>
+        </div>
+        <label class="field"><span>Work Email</span><input type="email" id="authEmail" required placeholder="you@company.com" autocomplete="username" /></label>
+        <label class="field"><span>Password</span><input type="password" id="authPassword" required placeholder="••••••••" autocomplete="current-password" /></label>
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+      <div class="auth-footer">
+        <span>Cadence Clinical Suite SSO · </span>
+        <a href="https://cadenceclinical.com" target="_blank" rel="noopener">CadenceClinical.com ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace Shell -->
+  <div id="appShell" class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="icons/cadence-horizontal-dark.svg" alt="Cadence Clinical" class="brand-logo" />
+        <div class="brand-module-row">
+          <span class="module-badge">🎯 PODIUM SELECT</span>
+          <span id="modeBadge" class="env-pill">Preview</span>
+        </div>
+      </div>
+
+      <div class="study-switcher-box">
+        <div class="switcher-header">
+          <span>FEASIBILITY WORKSTREAM</span>
+          <button type="button" id="btnNewStudy" class="mini-link-btn">+ New Study</button>
+        </div>
+        <select id="studySelect" class="study-select"></select>
+        <div id="qualifierMeta" class="qualifier-meta"></div>
+      </div>
+
+      <nav class="nav-list" aria-label="Podium Select Workflow">
+        <div class="nav-section-label">SITE FEASIBILITY PIPELINE</div>
+        <button type="button" class="nav-item active" data-view="crm">
+          <span class="nav-step">📬</span>
+          <span class="nav-copy">
+            <strong>PI Outreach CRM &amp; Funnel</strong>
+            <small>8-Stage Tracker &amp; Open Telemetry</small>
+          </span>
+          <span id="badgeCrmTotal" class="nav-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="miner">
+          <span class="nav-step">🔎</span>
+          <span class="nav-copy">
+            <strong>Site Miner™ &amp; CRO Import</strong>
+            <small>CT.gov + PubMed Discovery &amp; QC</small>
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-view="cda">
+          <span class="nav-step">🔏</span>
+          <span class="nav-copy">
+            <strong>Cadence e-Sign CDA Hub</strong>
+            <small>Counter-Sign &amp; Auto-Synopsis</small>
+          </span>
+          <span id="badgeCdaPending" class="nav-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="sfq">
+          <span class="nav-step">📋</span>
+          <span class="nav-copy">
+            <strong>AI Questionnaire Builder</strong>
+            <small>1–3 Criticality &amp; Sign-Off Gate</small>
+          </span>
+        </button>
+        <button type="button" class="nav-item" data-view="scoring">
+          <span class="nav-step">🎯</span>
+          <span class="nav-copy">
+            <strong>Scoring &amp; Site Qualifier</strong>
+            <small>Green/Yellow/Red &amp; Qualify/Reject</small>
+          </span>
+          <span id="badgeScored" class="nav-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="sqv">
+          <span class="nav-step">📅</span>
+          <span class="nav-copy">
+            <strong>SQV &amp; AI CRA Polling</strong>
+            <small>On-Site Default, Waivers &amp; SSU</small>
+          </span>
+          <span id="badgeQualified" class="nav-count">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-suite-links">
+        <div class="nav-section-label">CONNECTED CADENCE SUITE</div>
+        <a href="https://podium-source.netlify.app" target="_blank" rel="noopener" class="suite-link">🗄️ Podium Source (Synopsis) ↗</a>
+        <a href="https://podium-plans.netlify.app" target="_blank" rel="noopener" class="suite-link">📘 Podium Plans &amp; Manuals ↗</a>
+        <a href="https://sitepulse-ssu.netlify.app" target="_blank" rel="noopener" class="suite-link">🚀 Podium Activate (SSU) ↗</a>
+        <button type="button" id="btnAskSupport" class="suite-link support-btn">💬 Ask Cadence Support</button>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-meta">
+          <strong id="userNameDisplay">David Nader</strong>
+          <small id="userOrgDisplay">Cadence Clinical</small>
+        </div>
+        <button type="button" id="btnLogout" class="btn-ghost-xs">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-study-info">
+          <div class="study-title-row">
+            <span id="hdrPhase" class="phase-chip">Phase III</span>
+            <h1 id="hdrTitle">ONC-301 · AURORA-3</h1>
+            <span id="hdrSponsor" class="sponsor-chip">Apex BioTherapeutics</span>
+          </div>
+          <p id="hdrSubtitle" class="study-subtitle"></p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btnToggleAlerts" class="btn btn-outline btn-sm" title="Toggle PI response & CDA notifications">
+            🔔 Alerts: ON
+          </button>
+          <button type="button" id="btnOpenNotifs" class="btn btn-outline btn-sm">
+            📥 Activity Feed <span id="unreadNotifPill" class="notif-dot">0</span>
+          </button>
+          <label class="btn btn-outline btn-sm file-btn" title="Import CRO or historical potential sites CSV">
+            📤 Import CRO Sites (.csv)
+            <input type="file" id="csvImportInput" accept=".csv,text/csv" hidden />
+          </label>
+          <button type="button" id="btnPushActivate" class="btn btn-primary btn-sm">🚀 Push Qualified Sites to Activate &rarr;</button>
+        </div>
+      </header>
+
+      <section class="kpi-strip" id="kpiStrip"></section>
+
+      <div id="aiStatusBanner" class="ai-status-banner hidden">
+        <span class="spinner"></span>
+        <span id="aiStatusText">Site Miner™ &amp; Claude Opus 5.5 Agent working...</span>
+      </div>
+
+      <div id="viewContainer" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button type="button" id="modalCloseBtn" class="modal-close">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host"></div>
+
+  <script src="js/sampleSelect.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
