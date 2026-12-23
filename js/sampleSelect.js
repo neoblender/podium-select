@@ -592,6 +592,181 @@
           portalToken: "pitok_demo_imm_101"
         }
       ]
+    },
+    {
+      id: "psel_crd_405",
+      code: "CRD-405",
+      acronym: "VALOR-HF",
+      sponsor: "Vanguard Cardiometabolics, Inc.",
+      phase: "Phase III",
+      indication: "Chronic Heart Failure with Reduced Ejection Fraction (HFrEF, LVEF <=40%)",
+      intervention: "VGC-405 Oral Selective Cardiac Myosin Modulator (25 mg -> 50 mg BID)",
+      targetQualifiedSites: 42,
+      siteQualifierName: "Dr. Marcus Vance (VP Clinical Development)",
+      cdaSignatoryName: "Maya Lin",
+      cdaSignatoryEmail: "m.lin@vanguardcardio.com",
+      authorizedWaiverApprovers: ["select@cadenceclinical.com", "m.vance@vanguardcardio.com"],
+      craRoster: [
+        { id: "cra_cv_1", name: "Claire Ashford, Lead Cardiovascular CRA", region: "UK & Western Europe", availability: "Tue/Thu 09:30–16:00 GMT" },
+        { id: "cra_cv_2", name: "Daniel Mercer, Principal Cardiology CRA", region: "North America", availability: "Mon/Wed/Fri 09:00–16:30 ET" }
+      ],
+      interestEmailTemplate: {
+        subject: "[Phase III HFrEF Outcomes — CRD-405 / VALOR-HF] Investigator Feasibility Invitation",
+        body: "Dear {{PI_NAME}},\n\nVanguard Cardiometabolics invites your Heart Failure program to evaluate VALOR-HF (CRD-405), a Phase III randomized, double-blind, placebo-controlled outcomes trial (N=680 across 42 centers) of oral selective cardiac myosin modulator VGC-405 on top of standard GDMT in chronic HFrEF (LVEF <=40%).\n\nPlease indicate below whether you would like to execute our Mutual CDA via Cadence e-Sign and receive the Protocol Synopsis & Electronic Feasibility Questionnaire."
+      },
+      cdaTemplateText: "MUTUAL CONFIDENTIAL DISCLOSURE AGREEMENT — VANGUARD CARDIOMETABOLICS STUDY CRD-405 (VALOR-HF). Protects Protocol v2.0 & IB Ed. 3.0 for 5 years under 21 CFR Part 11 Cadence e-Sign.",
+      synopsisText: "CONFIDENTIAL SYNOPSIS — CRD-405 (VALOR-HF): N=680, 1:1 Double-Blind VGC-405 (25->50 mg BID PK/Echo-guided titration) vs Placebo on 4-pillar GDMT. Primary Endpoint: Time to CEC-Adjudicated CV Death or Worsening HF Event.",
+      sponsorCapabilityQa: [
+        { id: "cv_qa_1", domain: "Echocardiography Core Lab", question: "2D/3D DICOM echocardiography capability?", answer: "Dedicated cardiac sonographer able to upload Simpson biplane LVEF DICOM studies within 24h for 72h Core Lab read." },
+        { id: "cv_qa_2", domain: "GDMT HFrEF Cohort", question: "Active outpatient HFrEF clinic volume?", answer: "At least 250 active NYHA II-IV HFrEF patients on contemporary SGLT2i/ARNI background therapy." }
+      ],
+      questionnaire: {
+        version: "1.0",
+        approved: true,
+        approvedBy: "Dr. Marcus Vance",
+        approvedAtUtc: "2026-10-28T14:20:00Z",
+        esignCertId: "cesign-sfq-crd405-v1",
+        docSha256: "7b4059fa72d0194e882b4c6510a9f23411bc8e094321ab77d650912ef43a4051",
+        questions: [
+          {
+            id: "cv_q1",
+            category: "Equipment & Core Lab",
+            question: "Can your echocardiography lab transmit uncompressed DICOM 2D/3D TTE loops to a Central Echo Core Lab within 24 hours?",
+            criticality: 3,
+            options: [
+              { label: "Yes — certified Echo Core Lab DICOM portal workflow in place", points: 100 },
+              { label: "Yes — after hospital IT firewall whitelist (~2 weeks)", points: 75 },
+              { label: "No — local echo reports only without DICOM export", points: 0, knockout: true }
+            ]
+          },
+          {
+            id: "cv_q2",
+            category: "Patient Population",
+            question: "Active chronic HFrEF (LVEF <=40%) clinic population on stable SGLT2i + ARNI/ACEi/ARB + Beta-Blocker therapy?",
+            criticality: 3,
+            options: [
+              { label: ">400 active HFrEF patients (>=3–4 eligible enrollments/month)", points: 100 },
+              { label: "200–400 active HFrEF patients (1–2 enrollments/month)", points: 75 },
+              { label: "<200 active HFrEF patients", points: 30 }
+            ]
+          },
+          {
+            id: "cv_q3",
+            category: "Clinical & Research Expertise",
+            question: "Prior Phase III CEC-adjudicated Heart Failure outcomes trial experience (e.g., DAPA-HF, VICTORIA, GALACTIC-HF) in past 5 years?",
+            criticality: 2,
+            options: [
+              { label: ">=3 Phase III HF outcomes trials with <1% lost-to-follow-up", points: 100 },
+              { label: "1–2 Phase II/III HF trials", points: 75 },
+              { label: "No prior CEC-adjudicated HF outcomes trials", points: 25 }
+            ]
+          }
+        ]
+      },
+      sites: [
+        {
+          id: "site_crd_301",
+          siteNumber: "301",
+          piFirstName: "Arthur",
+          piLastName: "Pendelton",
+          credentials: "MD, FACC",
+          institution: "Cleveland Heart & Vascular Institute",
+          city: "Cleveland",
+          country: "United States",
+          piEmail: "a.pendelton@clevelandheart.org",
+          source: "Site Miner™ (ClinicalTrials.gov v2 + PubMed)",
+          priorTrialsCount: 11,
+          priorTrialsSummary: "NCT03877237 (GALACTIC-HF Top US Enroller); NCT03036124 (DAPA-HF) · 34 PubMed HFrEF papers",
+          qcStatus: "Verified",
+          stage: "8. Qualification Visit Completed",
+          emailTelemetry: { status: "Opened", openCount: 4, lastOpenedAt: "2026-11-04T14:15:00Z", sentAt: "2026-10-29T09:00:00Z" },
+          interestResponse: "Interested — Completed Full Cycle",
+          cda: { piSigned: true, piSignedBy: "Arthur Pendelton, MD, FACC", sponsorCounterSigned: true, sponsorSignedBy: "Maya Lin", piCertId: "cesign-pi-crd301", sponsorCertId: "cesign-sp-crd301" },
+          sfqCompleted: true,
+          feasibilityScore: 98,
+          feasibilityTier: "Green",
+          qualifierDecision: "Qualified",
+          qualifierNotes: "Flagship US HFrEF & transplant center; Echo Core Lab pre-certified.",
+          sqv: { modality: "On-Site", assignedCra: "Daniel Mercer, Principal Cardiology CRA", confirmedSlot: "Wed Nov 11, 2026 · 10:00–12:30 ET", completedAt: "2026-11-11T17:45:00Z" },
+          portalToken: "pitok_demo_crd_301"
+        },
+        {
+          id: "site_crd_304",
+          siteNumber: "304",
+          piFirstName: "Camille",
+          piLastName: "Bouchard",
+          credentials: "MD, FRCPC",
+          institution: "Toronto General Peter Munk Cardiac Centre",
+          city: "Toronto",
+          country: "Canada",
+          piEmail: "c.bouchard@uhn-cardiac.ca",
+          source: "Site Miner™ (ClinicalTrials.gov v2 + PubMed)",
+          priorTrialsCount: 8,
+          priorTrialsSummary: "NCT04393558 (Phase III HFrEF); NCT03521946 · 22 PubMed HF remodeling papers",
+          qcStatus: "Verified",
+          stage: "7. Qualification Visit Scheduled",
+          emailTelemetry: { status: "Opened", openCount: 3, lastOpenedAt: "2026-11-09T11:20:00Z", sentAt: "2026-10-29T09:00:00Z" },
+          interestResponse: "Interested — CDA & SFQ Completed",
+          cda: { piSigned: true, piSignedBy: "Camille Bouchard, MD, FRCPC", sponsorCounterSigned: true, sponsorSignedBy: "Maya Lin", piCertId: "cesign-pi-crd304", sponsorCertId: "cesign-sp-crd304" },
+          sfqCompleted: true,
+          feasibilityScore: 92,
+          feasibilityTier: "Green",
+          qualifierDecision: "Qualified",
+          qualifierNotes: "High-volume Canadian HFrEF referral clinic.",
+          sqv: { modality: "Remote Video", assignedCra: "Daniel Mercer, Principal Cardiology CRA", confirmedSlot: "Fri Nov 20, 2026 · 13:00–14:30 ET" },
+          portalToken: "pitok_demo_crd_304"
+        },
+        {
+          id: "site_crd_402",
+          siteNumber: "402",
+          piFirstName: "Alistair",
+          piLastName: "Graham",
+          credentials: "MD, FRCP",
+          institution: "Royal Brompton & Harefield Heart Centre",
+          city: "London",
+          country: "United Kingdom",
+          piEmail: "a.graham@rbht-cardio.nhs.uk",
+          source: "Sponsor Prior HF Network",
+          priorTrialsCount: 14,
+          priorTrialsSummary: "UK National Lead on 3 Phase III HFrEF outcomes trials · 41 PubMed papers",
+          qcStatus: "Verified",
+          stage: "6. Questionnaire Completed",
+          emailTelemetry: { status: "Opened", openCount: 3, lastOpenedAt: "2026-11-18T16:10:00Z", sentAt: "2026-10-30T09:00:00Z" },
+          interestResponse: "Interested — Awaiting Qualifier Decision",
+          cda: { piSigned: true, piSignedBy: "Prof. Alistair Graham, MD, FRCP", sponsorCounterSigned: true, sponsorSignedBy: "Maya Lin", piCertId: "cesign-pi-crd402", sponsorCertId: "cesign-sp-crd402" },
+          sfqCompleted: true,
+          feasibilityScore: 89,
+          feasibilityTier: "Green",
+          qualifierDecision: "Pending",
+          sqv: { modality: "On-Site", assignedCra: "Claire Ashford, Lead Cardiovascular CRA", proposedSlots: ["Tue Dec 29, 2026 · 10:00 GMT", "Thu Dec 31, 2026 · 14:00 GMT"], confirmedSlot: "" },
+          portalToken: "pitok_demo_crd_402"
+        },
+        {
+          id: "site_crd_408",
+          siteNumber: "408",
+          piFirstName: "Hendrik",
+          piLastName: "Van Dijk",
+          credentials: "MD, PhD",
+          institution: "Amsterdam UMC Heart Center",
+          city: "Amsterdam",
+          country: "Netherlands",
+          piEmail: "h.vandijk@amsterdamumc-cardio.nl",
+          source: "Site Miner™ (ClinicalTrials.gov v2 + PubMed)",
+          priorTrialsCount: 6,
+          priorTrialsSummary: "NCT04190121 (Phase IIb Myosin Modulator); 19 PubMed Echocardiography papers",
+          qcStatus: "Verified",
+          stage: "3. CDA Signed by PI (Counter-Sign Needed)",
+          emailTelemetry: { status: "Opened", openCount: 2, lastOpenedAt: "2026-12-20T13:05:00Z", sentAt: "2026-12-18T09:00:00Z" },
+          interestResponse: "Interested — PI Signed CDA",
+          cda: { piSigned: true, piSignedBy: "Hendrik Van Dijk, MD, PhD", piSignedAt: "2026-12-20T13:08:00Z", sponsorCounterSigned: false, piCertId: "cesign-pi-crd408" },
+          sfqCompleted: false,
+          feasibilityScore: null,
+          feasibilityTier: null,
+          qualifierDecision: "Pending",
+          sqv: { modality: "On-Site", assignedCra: "Claire Ashford, Lead Cardiovascular CRA", proposedSlots: [], confirmedSlot: "" },
+          portalToken: "pitok_demo_crd_408"
+        }
+      ]
     }
   ];
 
