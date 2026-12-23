@@ -9,9 +9,34 @@
   const state = {
     mode: "local",
     user: null,
+    peerSsoToken: "",
     needsSetup: false,
     envStatus: { aiConfigured: false, emailConfigured: false },
   };
+
+  function decorateSuiteUrl(rawUrl) {
+    if (!state.peerSsoToken || !rawUrl) return rawUrl;
+    try {
+      const u = new URL(rawUrl);
+      if (/\.netlify\.app$/i.test(u.hostname) && !u.searchParams.has("sso")) {
+        u.searchParams.set("sso", state.peerSsoToken);
+        return u.toString();
+      }
+    } catch (_e) {}
+    return rawUrl;
+  }
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("click", (e) => {
+      if (!state.peerSsoToken || !e.target || !e.target.closest) return;
+      const a = e.target.closest("a[href]");
+      if (!a) return;
+      const href = a.getAttribute("href") || "";
+      if (/^https:\/\/(podium-[a-z0-9-]+|sitepulse-ssu)\.netlify\.app/i.test(href)) {
+        a.href = decorateSuiteUrl(href);
+      }
+    }, true);
+  }
 
   function clone(v) {
     return JSON.parse(JSON.stringify(v));
@@ -96,6 +121,7 @@
       const data = await res.json();
       state.mode = "cloud";
       state.user = data.user || null;
+      if (data.peerSsoToken) state.peerSsoToken = data.peerSsoToken;
       state.needsSetup = Boolean(data.needsSetup);
       state.envStatus = data.envStatus || { aiConfigured: false, emailConfigured: false };
       return { mode: "cloud", user: state.user, needsSetup: state.needsSetup, envStatus: state.envStatus };
@@ -129,6 +155,7 @@
     if (!res.ok) throw new Error(d.error || "SSO sign-in failed.");
     state.mode = "cloud";
     state.user = d.user;
+    if (d.peerSsoToken) state.peerSsoToken = d.peerSsoToken;
     return d.user;
   }
 
@@ -156,6 +183,7 @@
     const d = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(d.error || "Sign in failed.");
     state.user = d.user;
+    if (d.peerSsoToken) state.peerSsoToken = d.peerSsoToken;
     return d.user;
   }
 
@@ -472,6 +500,7 @@
 
   window.PSEL_API = {
     state,
+    decorateSuiteUrl,
     sha256Hex,
     pushLocalNotif,
     checkSession,

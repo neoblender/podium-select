@@ -1361,8 +1361,9 @@
       })),
     };
     const encoded = toBase64UrlUtf8(blueprint);
-    window.open(`${ACTIVATE_URL}/?blueprint=${encodeURIComponent(encoded)}`, "_blank", "noopener");
-    showToast(`Launching Podium Activate with ${qualSites.length} Qualified Site(s) from ${st.code}!`);
+    const launchUrl = window.PSEL_API.decorateSuiteUrl ? window.PSEL_API.decorateSuiteUrl(`${ACTIVATE_URL}/?blueprint=${encodeURIComponent(encoded)}`) : `${ACTIVATE_URL}/?blueprint=${encodeURIComponent(encoded)}`;
+    window.open(launchUrl, "_blank", "noopener");
+    showToast(`Launching Podium Activate via SSO with ${qualSites.length} Qualified Site(s) from ${st.code}!`);
   }
 
   function parseCsvLine(line) {
