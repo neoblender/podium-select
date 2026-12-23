@@ -500,6 +500,7 @@
 
   window.PSEL_API = {
     state,
+    getPeerSsoToken: () => state.peerSsoToken,
     decorateSuiteUrl,
     sha256Hex,
     pushLocalNotif,
